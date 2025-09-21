@@ -1,70 +1,241 @@
-# Getting Started with Create React App
+# Dynamic Dashboard - Frontend Trainee Assignment
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive React.js dashboard application with dynamic widget management, built as part of the Frontend Trainee Assignment.
 
-## Available Scripts
+## Live Demo
+
+[Add your deployed app URL here]
+
+## Assignment Requirements Fulfilled
+
+###  Core Features Implemented:
+
+1. **Dynamic JSON-based Dashboard Structure**
+   - Categories with multiple widgets
+   - Configurable widget visibility
+   - Structured data format
+
+2. **Dynamic Widget Management**
+   - Add widgets to any category
+   - Remove widgets with cross icon
+   - Manage widgets through category checklist
+
+3. **Widget Content Management**
+   - Custom widget names and text content
+   - Multi-line text support
+   - Real-time content updates
+
+4. **Add Widget Functionality**
+   - Modal form with category selection
+   - Widget name and content input
+   - Form validation
+
+5. **Multiple Remove Options**
+   - Cross icon on each widget
+   - Bulk management through "Manage Categories"
+   - Checkbox-based visibility toggle
+
+6. **Search Functionality**
+   - Search across all widget names and content
+   - Real-time filtered results
+   - Category tags in search results
+
+7. **State Management**
+   - React useReducer for complex state operations
+   - Local storage of widget data
+   - Persistent UI state
+
+## 🛠️ Technologies Used
+
+- **Frontend Framework**: React.js (v18+)
+- **State Management**: React useReducer Hook
+- **Styling**: Inline Styles (No external dependencies)
+- **Icons**: Unicode Emoji Icons
+- **Build Tool**: Create React App
+- **Package Manager**: npm
+
+## 📁 Project Structure
+
+```
+dynamic-dashboard/
+├── public/
+│   ├── index.html
+│   └── favicon.ico
+├── src/
+│   ├── App.js              # Main Dashboard Component
+│   ├── index.js            # React DOM Render
+│   ├── index.css           # Global Styles
+│   └── App.css             # Component Styles (optional)
+├── package.json            # Dependencies and Scripts
+├── README.md              # This File
+└── .gitignore             # Git Ignore Rules
+```
+
+## 💾 JSON Data Structure
+
+```json
+{
+  "categories": {
+    "CSPM Executive Dashboard": {
+      "id": "cspm",
+      "name": "CSPM Executive Dashboard",
+      "widgets": [
+        {
+          "id": "widget-1",
+          "name": "Cloud Accounts",
+          "text": "Total: 2\\nConnected: 2\\nNot Connected: 0",
+          "isVisible": true
+        }
+      ]
+    }
+  }
+}
+```
+
+##  Setup and Installation
+
+### Prerequisites
+
+Ensure you have the following installed:
+- **Node.js** (v14.0 or higher) - [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js) or **yarn**
+- **Git** (for cloning)
+
+### Installation Steps
+
+#### Method 1: Clone from GitHub
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/dynamic-dashboard.git
+   cd dynamic-dashboard
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server:**
+   ```bash
+   npm start
+   ```
+
+4. **Open your browser:**
+   Navigate to `http://localhost:3000`
+
+#### Method 2: Create from Scratch
+
+1. **Create a new React application:**
+   ```bash
+   npx create-react-app dynamic-dashboard
+   cd dynamic-dashboard
+   ```
+
+2. **Replace src/App.js:**
+   Copy the dashboard component code into `src/App.js`
+
+3. **Update src/index.css:**
+   ```css
+   * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+   }
+
+   body {
+     font-family: system-ui, -apple-system, sans-serif;
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
+   }
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm start
+   ```
+
+##  How to Use
+
+### Adding Widgets
+1. Click the **"➕ Add Widget"** button in the top navigation
+2. Select a category from the dropdown
+3. Enter widget name and content
+4. Click **"Add Widget"** to save
+
+### Removing Widgets
+**Option 1: Individual Remove**
+- Click the **✕** button on any widget card
+
+**Option 2: Bulk Management**
+- Click **"⚙️ Manage Categories"** button
+- Uncheck widgets to hide them or click **"Remove"** to delete permanently
+
+### Searching Widgets
+1. Use the search bar in the top navigation
+2. Search by widget name or content
+3. Results show real-time as you type
+4. Category tags help identify widget locations
+
+### Managing Categories
+- Access through **" Manage Categories"** button
+- Toggle widget visibility with checkboxes
+- Remove widgets permanently with **"Remove"** buttons
+
+##  Available Scripts
 
 In the project directory, you can run:
 
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
 
 ### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode
 
 ### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Builds the app for production to the `build` folder
 
 ### `npm run eject`
+ **One-way operation** - Removes Create React App abstraction
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+##  Features Showcase
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+###  Responsive Design
+- Works seamlessly on desktop, tablet, and mobile
+- Adaptive grid layout
+- Mobile-friendly touch interactions
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+###  Advanced Search
+- Real-time search across all widgets
+- Search by name or content
+- Highlighted category tags in results
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+###  Professional UI
+- Clean, modern design
+- Smooth animations and transitions
+- Intuitive user experience
+- Professional color scheme
 
-## Learn More
+###  Category Management
+- Organized widget sections
+- Easy category-based widget addition
+- Visual separation of different dashboard sections
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+##  Troubleshooting
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Common Issues:
 
-### Code Splitting
+**Port 3000 already in use:**
+```bash
+# Kill existing process
+npx kill-port 3000
+# Or run on different port
+PORT=3001 npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Dependencies not installing:**
+```bash
+# Clear npm cache
+npm cache clean --force
+# Delete node_modules and reinstall
+rm -
